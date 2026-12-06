@@ -1,0 +1,275 @@
+{
+  "service": "HS-PORTAL",
+  "as_of": "2027-02-17",
+  "scenario": "Fictional Harbour Books example. Named evidence pointers describe classroom records. The added pilot dates are illustrative.",
+  "dependencies": [
+    {
+      "id": "HS-DEP-014",
+      "label": "Managed edge to portal origin",
+      "purpose": "Key establishment",
+      "owner": "Portal owner",
+      "routes": [
+        "origin-primary-1",
+        "origin-primary-2",
+        "origin-recovery"
+      ],
+      "information_and_horizon": "Supporting documents remain confidential for seven years from collection."
+    },
+    {
+      "id": "HS-DEP-015",
+      "label": "Managed edge to portal origin",
+      "purpose": "Peer authentication",
+      "owner": "Cloud team",
+      "routes": [
+        "origin-primary-1",
+        "origin-primary-2",
+        "origin-recovery"
+      ],
+      "information_and_horizon": "Selected decision evidence remains verifiable for eight years from case closure."
+    },
+    {
+      "id": "HS-DEP-016",
+      "label": "Viewer to owned test listener",
+      "purpose": "Key establishment and strict listener policy",
+      "owner": "Pilot team",
+      "routes": [
+        "pilot-viewer-1",
+        "pilot-viewer-2"
+      ]
+    },
+    {
+      "id": "HS-DEP-017",
+      "label": "Viewer to owned test listener",
+      "purpose": "Peer authentication",
+      "owner": "Pilot team",
+      "routes": [
+        "pilot-viewer-1"
+      ]
+    },
+    {
+      "id": "HS-DEP-018",
+      "label": "Owned test listener to relay",
+      "purpose": "Key establishment, peer authentication and isolated recovery",
+      "owner": "Integration owner",
+      "routes": [
+        "pilot-relay",
+        "pilot-recovery"
+      ],
+      "scope_note": "Appendix A4 records the onward result here. A new inventory can create separate dependencies for each security purpose."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ORIGIN-1-GROUP",
+      "dependency": "HS-DEP-014",
+      "route": "origin-primary-1",
+      "state": "observed",
+      "result": "current group observed",
+      "pointer": "Appendix A1, synthetic fresh TLS 1.3 origin observation",
+      "recorded_on": "2026-12-02",
+      "profile": "X25519"
+    },
+    {
+      "id": "ORIGIN-1-IDENTITY",
+      "dependency": "HS-DEP-015",
+      "route": "origin-primary-1",
+      "state": "declared",
+      "result": "origin checks configured",
+      "pointer": "Appendix A1, origin service name and chain configuration declaration",
+      "recorded_on": "2027-02-17"
+    },
+    {
+      "id": "P1-VIEWERS-1",
+      "dependency": "HS-DEP-016",
+      "route": "pilot-viewer-1",
+      "state": "observed",
+      "result": "supported peers negotiated the pilot group",
+      "pointer": "Appendix A4, first owned listener sample",
+      "recorded_on": "2027-02-17",
+      "profile": "X25519MLKEM768",
+      "sample": {
+        "passed": 18,
+        "total": 18
+      }
+    },
+    {
+      "id": "P1-VIEWERS-2",
+      "dependency": "HS-DEP-016",
+      "route": "pilot-viewer-2",
+      "state": "observed",
+      "result": "supported peers negotiated the pilot group",
+      "pointer": "Appendix A4, second owned listener sample",
+      "recorded_on": "2027-02-17",
+      "profile": "X25519MLKEM768",
+      "sample": {
+        "passed": 18,
+        "total": 18
+      }
+    },
+    {
+      "id": "P1-SERVICE-IDENTITY",
+      "dependency": "HS-DEP-017",
+      "route": "pilot-viewer-1",
+      "state": "observed",
+      "result": "expected name and chain verified",
+      "pointer": "Appendix A4, synthetic viewer identity record with a classical handshake signature",
+      "recorded_on": "2027-02-17"
+    },
+    {
+      "id": "P1-RELAY-NEGOTIATION",
+      "dependency": "HS-DEP-018",
+      "route": "pilot-relay",
+      "state": "observed",
+      "result": "relay group and peer verified",
+      "pointer": "Appendix A4, separately observed listener to relay sample",
+      "recorded_on": "2027-02-17",
+      "profile": "X25519MLKEM768",
+      "sample": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    {
+      "id": "P1-STRICT-POLICY",
+      "dependency": "HS-DEP-016",
+      "route": "pilot-viewer-1",
+      "state": "enforced",
+      "result": "classical-only connection rejected before application",
+      "pointer": "Appendix A4, rejection check on the strict owned pilot listener",
+      "recorded_on": "2027-02-17",
+      "profile": "X25519"
+    }
+  ],
+  "decision": {
+    "id": "HS-ADR-001",
+    "owner": "Portal owner",
+    "position": "Keep the approved production policy while collecting origin and production recovery evidence.",
+    "review_on": "2027-03-17",
+    "pilot": {
+      "label": "HS-TLS-P1 | owned pilot",
+      "checks": [
+        {
+          "label": "Fresh viewer sessions in test environment 1",
+          "dependency": "HS-DEP-016",
+          "route": "pilot-viewer-1",
+          "expected_state": "observed",
+          "expected_result": "supported peers negotiated the pilot group",
+          "max_age_days": 30,
+          "evidence_id": "P1-VIEWERS-1",
+          "expected_profile": "X25519MLKEM768",
+          "minimum_sample": 18
+        },
+        {
+          "label": "Fresh viewer sessions in test environment 2",
+          "dependency": "HS-DEP-016",
+          "route": "pilot-viewer-2",
+          "expected_state": "observed",
+          "expected_result": "supported peers negotiated the pilot group",
+          "max_age_days": 30,
+          "evidence_id": "P1-VIEWERS-2",
+          "expected_profile": "X25519MLKEM768",
+          "minimum_sample": 18
+        },
+        {
+          "label": "Viewer peer authentication",
+          "dependency": "HS-DEP-017",
+          "route": "pilot-viewer-1",
+          "expected_state": "observed",
+          "expected_result": "expected name and chain verified",
+          "max_age_days": 30,
+          "evidence_id": "P1-SERVICE-IDENTITY"
+        },
+        {
+          "label": "Separate onward relay sample",
+          "dependency": "HS-DEP-018",
+          "route": "pilot-relay",
+          "expected_state": "observed",
+          "expected_result": "relay group and peer verified",
+          "max_age_days": 30,
+          "evidence_id": "P1-RELAY-NEGOTIATION",
+          "expected_profile": "X25519MLKEM768",
+          "minimum_sample": 12
+        },
+        {
+          "label": "Classical-only client rejection",
+          "dependency": "HS-DEP-016",
+          "route": "pilot-viewer-1",
+          "expected_state": "enforced",
+          "expected_result": "classical-only connection rejected before application",
+          "max_age_days": 30,
+          "evidence_id": "P1-STRICT-POLICY",
+          "expected_profile": "X25519"
+        },
+        {
+          "label": "Isolated recovery and rollback rehearsal",
+          "dependency": "HS-DEP-018",
+          "route": "pilot-recovery",
+          "expected_state": "observed",
+          "expected_result": "authorised rollback and application check completed",
+          "max_age_days": 30,
+          "evidence_id": null
+        }
+      ]
+    },
+    "production": {
+      "label": "Managed production migration | approval evidence",
+      "checks": [
+        {
+          "label": "Primary 1 origin support",
+          "dependency": "HS-DEP-014",
+          "route": "origin-primary-1",
+          "expected_state": "observed",
+          "expected_result": "approved future profile negotiated",
+          "max_age_days": 90,
+          "evidence_id": "ORIGIN-1-GROUP"
+        },
+        {
+          "label": "Primary 1 origin peer authentication",
+          "dependency": "HS-DEP-015",
+          "route": "origin-primary-1",
+          "expected_state": "observed",
+          "expected_result": "expected origin name and chain verified",
+          "max_age_days": 30,
+          "evidence_id": "ORIGIN-1-IDENTITY"
+        },
+        {
+          "label": "Primary 2 origin support",
+          "dependency": "HS-DEP-014",
+          "route": "origin-primary-2",
+          "expected_state": "observed",
+          "expected_result": "approved future profile negotiated",
+          "max_age_days": 30,
+          "evidence_id": null
+        },
+        {
+          "label": "Primary 2 origin peer authentication",
+          "dependency": "HS-DEP-015",
+          "route": "origin-primary-2",
+          "expected_state": "observed",
+          "expected_result": "expected origin name and chain verified",
+          "max_age_days": 30,
+          "evidence_id": null
+        },
+        {
+          "label": "Production recovery origin support",
+          "dependency": "HS-DEP-014",
+          "route": "origin-recovery",
+          "expected_state": "observed",
+          "expected_result": "approved future profile negotiated",
+          "max_age_days": 30,
+          "evidence_id": null
+        },
+        {
+          "label": "Production recovery origin peer authentication",
+          "dependency": "HS-DEP-015",
+          "route": "origin-recovery",
+          "expected_state": "observed",
+          "expected_result": "expected origin name and chain verified",
+          "max_age_days": 30,
+          "evidence_id": null
+        }
+      ]
+    }
+  },
+  "exceptions": []
+}

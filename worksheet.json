@@ -1,0 +1,60 @@
+{
+  "service": "DEMO-SERVICE",
+  "as_of": "2027-03-01",
+  "scenario": "Starter record for an architecture review. Replace the illustrative values.",
+  "dependencies": [
+    {
+      "id": "DEP-001",
+      "label": "Client to service listener",
+      "purpose": "Key establishment",
+      "owner": "Service owner",
+      "information_and_horizon": "Name the information and say how long it must stay private.",
+      "routes": ["test", "production-primary", "production-recovery"]
+    }
+  ],
+  "evidence": [],
+  "decision": {
+    "id": "ADR-001",
+    "owner": "Service owner",
+    "position": "Record the current decision and the evidence the next review requires.",
+    "review_on": "2027-03-31",
+    "pilot": {
+      "label": "Isolated pilot",
+      "checks": [
+        {
+          "label": "Representative client on the named test path",
+          "dependency": "DEP-001",
+          "route": "test",
+          "expected_state": "observed",
+          "expected_result": "approved profile negotiated",
+          "max_age_days": 30,
+          "evidence_id": null
+        }
+      ]
+    },
+    "production": {
+      "label": "Production migration evidence",
+      "checks": [
+        {
+          "label": "Primary route",
+          "dependency": "DEP-001",
+          "route": "production-primary",
+          "expected_state": "observed",
+          "expected_result": "approved profile negotiated",
+          "max_age_days": 30,
+          "evidence_id": null
+        },
+        {
+          "label": "Recovery route",
+          "dependency": "DEP-001",
+          "route": "production-recovery",
+          "expected_state": "observed",
+          "expected_result": "approved profile negotiated",
+          "max_age_days": 30,
+          "evidence_id": null
+        }
+      ]
+    }
+  },
+  "exceptions": []
+}

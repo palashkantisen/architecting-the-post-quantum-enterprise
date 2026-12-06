@@ -1,0 +1,71 @@
+Figure	Chapter or appendix	Caption title	Distribution PDF page	Atlas page	File
+1	2. AES and symmetric encryption. Protecting the order	The move from DES to AES, 1977-2001	18	1	figures/figure-01.png
+2	2. AES and symmetric encryption. Protecting the order	AES-GCM protects the order and lets the receiver check it	19	2	figures/figure-02.png
+3	3. RSA, Diffie-Hellman and elliptic curves. The stranger at the other end	Diffie-Hellman lets each side compute the same secret without sending it	22	3	figures/figure-03.png
+4	3. RSA, Diffie-Hellman and elliptic curves. The stranger at the other end	RSA key transport protects a short secret chosen by the sender	24	4	figures/figure-04.png
+5	3. RSA, Diffie-Hellman and elliptic curves. The stranger at the other end	A verifier checks the update against a trusted signing key	26	5	figures/figure-05.png
+6	4. TLS, certificates and hashes. The seconds before you pay	Three cryptographic jobs in a browser connection	28	6	figures/figure-06.png
+7	6. Post-quantum cryptography on ordinary computers	From Shor’s result to the first standards and a browser rollout	36	7	figures/figure-07.png
+8	6. Post-quantum cryptography on ordinary computers	One shop, two cryptographic jobs	37	8	figures/figure-08.png
+9	6. Post-quantum cryptography on ordinary computers	An ML-KEM exchange establishes a shared secret between two compatible implementations	39	9	figures/figure-09.png
+10	6. Post-quantum cryptography on ordinary computers	Small disturbances can obscure a relationship. The standardised ML-KEM problem is much larger and structured differently	40	10	figures/figure-10.png
+11	6. Post-quantum cryptography on ordinary computers	The same release process produces three different verification outcomes	43	11	figures/figure-11.png
+12	6. Post-quantum cryptography on ordinary computers	In a hash-based signature, proof paths lead to a root the verifier already trusts	46	12	figures/figure-12.png
+13	6. Post-quantum cryptography on ordinary computers	Hybrid TLS key establishment and peer authentication	48	13	figures/figure-13.png
+14	8. What needs protection first?	A long confidentiality lifetime can outlast migration	56	14	figures/figure-14.png
+15	8. What needs protection first?	The exposure survives the migration	57	15	figures/figure-15.png
+16	8. What needs protection first?	A fleet can outlast its update authority	60	16	figures/figure-16.png
+17	8. What needs protection first?	Shared questions with different sector constraints	62	17	figures/figure-17.png
+18	8. What needs protection first?	Product claims follow a supplier delivery chain	64	18	figures/figure-18.png
+19	8. What needs protection first?	Work back from the contract end	70	19	figures/figure-19.png
+20	8. What needs protection first?	An enterprise has three urgent migration fronts	75	20	figures/figure-20.png
+21	8. What needs protection first?	Migration waves follow their prerequisites	77	21	figures/figure-21.png
+22	9. Where cryptography is used	How observations become an inventory record	84	22	figures/figure-22.png
+23	9. Where cryptography is used	From public guidance to an enterprise decision	90	23	figures/figure-23.png
+24	9. Where cryptography is used	Crypto agility with a governed policy boundary	92	24	figures/figure-24.png
+25	9. Where cryptography is used	Draw a boundary around the 99 per cent	98	25	figures/figure-25.png
+26	9. Where cryptography is used	Proof and exceptions return to the same control cycle	99	26	figures/figure-26.png
+27	10. Enterprise identity, access and system integrations	Entra tokens have a trust path separate from HTTPS	105	27	figures/figure-27.png
+28	10. Enterprise identity, access and system integrations	TLS is negotiated along individual connections	110	28	figures/figure-28.png
+29	10. Enterprise identity, access and system integrations	Inbound and outbound integrations depend on different owners for trusted keys and certificates	116	29	figures/figure-29.png
+30	10. Enterprise identity, access and system integrations	Add trust before you switch the issuer	121	30	figures/figure-30.png
+31	10. Enterprise identity, access and system integrations	A TLS pilot has two controlled exit paths	122	31	figures/figure-31.png
+32	10. Enterprise identity, access and system integrations	Three tests give different answers	123	32	figures/figure-32.png
+33	11. Digital signatures, software releases and firmware	Release and archive today · find the old dependencies	126	33	figures/figure-33.png
+34	11. Digital signatures, software releases and firmware	Upgrade the verifier before relying on new signatures	127	34	figures/figure-34.png
+35	11. Digital signatures, software releases and firmware	Firmware release trust crosses several verifiers	128	35	figures/figure-35.png
+36	11. Digital signatures, software releases and firmware	Signature and public-key sizes for two NIST category 3 parameter sets	131	36	figures/figure-36.png
+37	11. Digital signatures, software releases and firmware	Windows PKI lab evidence is scoped to the tested verifier	133	37	figures/figure-37.png
+38	11. Digital signatures, software releases and firmware	Release and archive in pilot · teach the verifier before issue	140	38	figures/figure-38.png
+39	11. Digital signatures, software releases and firmware	Release and archive target · separate release trust and retention proofs	144	39	figures/figure-39.png
+40	12. Encrypted records, password vaults and recovery keys	Envelope encryption uses separate data and wrapping keys	146	40	figures/figure-40.png
+41	12. Encrypted records, password vaults and recovery keys	Map supplier access through its actual service boundary	150	41	figures/figure-41.png
+42	12. Encrypted records, password vaults and recovery keys	A vault has separate paths to a usable key	151	42	figures/figure-42.png
+43	12. Encrypted records, password vaults and recovery keys	Rewrapping can preserve the encrypted payload	154	43	figures/figure-43.png
+44	12. Encrypted records, password vaults and recovery keys	Restore needs keys, authorisation and readable data	159	44	figures/figure-44.png
+45	13. AWS networking and application access	AWS application paths and the keys needed for recovery	162	45	figures/figure-45.png
+46	13. AWS networking and application access	CloudFront edge evidence stops at the edge	163	46	figures/figure-46.png
+47	13. AWS networking and application access	Change one AWS VPN tunnel while the other carries traffic	169	47	figures/figure-47.png
+48	13. AWS networking and application access	One file, four checks	173	48	figures/figure-48.png
+49	13. AWS networking and application access	Keep an ALB canary separate from the current service	175	49	figures/figure-49.png
+50	14. AWS storage, databases, keys and recovery	An S3 access path includes routing, identity and TLS	179	50	figures/figure-50.png
+51	14. AWS storage, databases, keys and recovery	Separate KMS transport, data wrapping and signatures	183	51	figures/figure-51.png
+52	15. Azure networking and application access	Azure application paths and the keys needed for recovery	187	52	figures/figure-52.png
+53	15. Azure networking and application access	Azure Front Door ends client TLS at the edge	188	53	figures/figure-53.png
+54	15. Azure networking and application access	Application Gateway and the AKS mesh terminate at different places	193	54	figures/figure-54.png
+55	16. Azure storage, databases, keys and recovery	Key Vault and Managed HSM protect different key hierarchies	199	55	figures/figure-55.png
+56	17. Google Cloud, Akamai, multi-cloud and managed AI services	Google Cloud frontend and backend have separate TLS decisions	207	56	figures/figure-56.png
+57	17. Google Cloud, Akamai, multi-cloud and managed AI services	Akamai viewer and custom-origin settings are separate	211	57	figures/figure-57.png
+58	17. Google Cloud, Akamai, multi-cloud and managed AI services	Customer uploads today · map every TLS boundary	215	58	figures/figure-58.png
+59	17. Google Cloud, Akamai, multi-cloud and managed AI services	Customer uploads in pilot · compare without widening exposure	218	59	figures/figure-59.png
+60	17. Google Cloud, Akamai, multi-cloud and managed AI services	Customer uploads in target state · shared policy and independent controls	219	60	figures/figure-60.png
+61	17. Google Cloud, Akamai, multi-cloud and managed AI services	An AI-assisted service has several trust paths	221	61	figures/figure-61.png
+62	18. Data centres, branch networks and operational technology	Update device verifiers without interrupting plant control	231	62	figures/figure-62.png
+63	18. Data centres, branch networks and operational technology	Run two data-centre lanes with a single authorised writer	235	63	figures/figure-63.png
+64	19. Proving the migration and funding the next 90 days	Four services have evidence for both routes	240	64	figures/figure-64.png
+65	19. Proving the migration and funding the next 90 days	Disaster recovery is a second implementation	243	65	figures/figure-65.png
+66	19. Proving the migration and funding the next 90 days	Who owns the enterprise decision	247	66	figures/figure-66.png
+67	19. Proving the migration and funding the next 90 days	An initial 90-day plan	250	67	figures/figure-67.png
+68	19. Proving the migration and funding the next 90 days	When new information changes the programme	254	68	figures/figure-68.png
+69	Appendix A. Working records you can copy	Follow one portal record to a decision	257	69	figures/figure-69.png
+70	Appendix C. Four migration walkthroughs	Follow the attachment into the archive	287	70	figures/figure-70.png
